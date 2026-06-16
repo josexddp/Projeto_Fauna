@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sobre o projeto Expedição Fauna & Flora SESI Itapeva: objetivos, equipe e metodologia do trabalho de campo.">
+    <title>Sobre | Expedição Fauna & Flora | SESI Itapeva</title>
+    <link rel="icon" type="image/png" href="./IMG/LogoAba.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usKu8zIvxUsvzId3LmKtUeVcY8y/k3jbeY+mub7xl+A+klzczKP13Ckoroj2vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./Style.css">
+</head>
+<body>
+    <a class="skip-link" href="#sobre-section">Pular para sobre</a>
+
+    <header id="inicio" class="fauna-header" role="banner">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="./IMG/LogoHeader.png" alt="Logo Fauna Flora SESI" class="logo-img" loading="eager" decoding="async" width="50" height="50">
+                </div>
+                <div class="brand-text">
+                    <h1 role="heading" aria-level="1"><i class="fas fa-leaf" aria-hidden="true"></i> FAUNA &amp; FLORA</h1>
+                    <p class="subtitle">Biodiversidade • SESI CE399 • Itapeva - SP</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <nav class="main-nav" aria-label="Navegação principal">
+                    <ul role="menubar">
+                        <li role="none"><a href="Index.html#inicio" class="header-btn header-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i><span class="btn-label">Início</span></a></li>
+                        <li role="none"><a href="sobre.html" class="header-btn header-link" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i><span class="btn-label">Sobre</span></a></li>
+                        <li role="none"><a href="Index.html#especies" class="header-btn header-link" role="menuitem"><i class="fas fa-leaf" aria-hidden="true"></i><span class="btn-label">Espécies</span></a></li>
+                        <div class="nav-divider"></div>
+                        <li role="none"><button id="toggle-theme" class="header-btn" role="menuitem" title="Alternar tema (Alt+T)" aria-label="Alternar tema" aria-pressed="false"><span class="btn-label">Tema</span><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button></li>
+                        <li role="none"><button id="toggle-stats" class="header-btn" role="menuitem" title="Estatísticas" aria-label="Mostrar estatísticas" aria-expanded="false"><i class="fas fa-chart-bar" aria-hidden="true"></i><span class="btn-label">Estatísticas</span></button></li>
+                    </ul>
+                </nav>
+                <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu" hidden>
+            <nav class="mobile-nav">
+                <a class="mobile-nav-btn" href="Index.html#inicio"><i class="fas fa-home"></i> Início</a>
+                <a class="mobile-nav-btn" href="sobre.html"><i class="fas fa-info-circle"></i> Sobre o Projeto</a>
+                <a class="mobile-nav-btn" href="Index.html#especies"><i class="fas fa-list"></i> Espécies</a>
+                <button class="mobile-nav-btn" id="toggle-theme-mobile"><i class="fas fa-moon"></i> Alternar Tema</button>
+                <button class="mobile-nav-btn" id="toggle-stats-mobile"><i class="fas fa-chart-bar"></i> Estatísticas</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner container">
+            <div class="hero-text">
+                <span class="hero-badge">🌿 Sobre o Projeto</span>
+                <h2 class="hero-title">Conhecendo a biodiversidade do SESI Itapeva</h2>
+                <p class="lead">Neste espaço você encontra o objetivo, a metodologia e a equipe responsável pela expedição de campo que registrou e documentou as espécies do campus.</p>
+                <div class="hero-btns">
+                    <a class="btn-primary" href="Index.html#especies"><i class="fas fa-binoculars"></i> Ver Espécies</a>
+                    <a class="btn-secondary" href="Index.html#inicio"><i class="fas fa-home"></i> Voltar ao Início</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="./IMG/Perereca_rosto.JPG" alt="Fauna do SESI" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <main class="container sobre-section" id="sobre-section">
+        <div class="sobre-hero">
+            <div class="sobre-hero-text">
+                <p class="sobre-eyebrow">Trabalho de Conclusão de Curso · 2026</p>
+                <h2>Conhecendo a vida que divide o espaço com a gente</h2>
+                <p>Uma investigação científica e fotográfica conduzida por alunos do SESI CE399 Itapeva para catalogar, identificar e divulgar a biodiversidade presente no próprio campus escolar.</p>
+            </div>
+            <div class="sobre-hero-img">
+                <img src="./IMG/Serra-Pau.JPG" alt="Fauna do SESI" loading="lazy">
+            </div>
+        </div>
+
+        <div class="sobre-stats">
+            <div class="sobre-stat">
+                <span class="stat-num" id="stat-total">16</span>
+                <span class="stat-desc">Espécies registradas</span>
+            </div>
+            <div class="sobre-stat">
+                <span class="stat-num">7</span>
+                <span class="stat-desc">Grupos taxonômicos</span>
+            </div>
+            <div class="sobre-stat">
+                <span class="stat-num">5</span>
+                <span class="stat-desc">Áreas do campus</span>
+            </div>
+            <div class="sobre-stat">
+                <span class="stat-num">1</span>
+                <span class="stat-desc">Ano de campo</span>
+            </div>
+        </div>
+
+        <div class="sobre-details">
+            <div class="sobre-details-inner">
+                <div class="sobre-info-col">
+                    <h3>Detalhes do Projeto</h3>
+                    <ul class="sobre-info-list">
+                        <li>
+                            <div class="sobre-info-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="sobre-info-text">
+                                <strong>Objetivo</strong>
+                                <span>Catalogar e documentar fotograficamente as espécies de fauna e flora do campus, conscientizando a comunidade sobre a biodiversidade local.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="sobre-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="sobre-info-text">
+                                <strong>Local de estudo</strong>
+                                <span>Campus do SESI CE399, Itapeva – SP. Áreas exploradas: cultivo orgânico, jardins, pátio, área atrás da escola e arredores.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="sobre-info-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="sobre-info-text">
+                                <strong>Período de coleta</strong>
+                                <span>Saídas de campo periódicas ao longo do ano letivo de 2026, em diferentes horários e condições climáticas.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="sobre-info-icon"><i class="fas fa-camera"></i></div>
+                            <div class="sobre-info-text">
+                                <strong>Metodologia</strong>
+                                <span>Registros fotográficos com identificação por nome popular e científico, local de avistamento e levantamento de curiosidades ecológicas.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sobre-equipe-col">
+                    <h3>Nossa Equipe</h3>
+                    <div class="equipe-lista">
+                        <div class="equipe-membro">
+                            <div class="equipe-avatar"><i class="fas fa-user"></i></div>
+                            <div class="equipe-membro-info">
+                                <strong>José</strong>
+                                <span>Pesquisa & Fotografia</span>
+                            </div>
+                        </div>
+                        <div class="equipe-membro">
+                            <div class="equipe-avatar"><i class="fas fa-user"></i></div>
+                            <div class="equipe-membro-info">
+                                <strong>Gabriel Lourenço</strong>
+                                <span>Pesquisa & Identificação</span>
+                            </div>
+                        </div>
+                        <div class="equipe-membro">
+                            <div class="equipe-avatar"><i class="fas fa-user"></i></div>
+                            <div class="equipe-membro-info">
+                                <strong>Matheus Ferraz</strong>
+                                <span>Desenvolvimento Web</span>
+                            </div>
+                        </div>
+                        <div class="equipe-membro">
+                            <div class="equipe-avatar"><i class="fas fa-user"></i></div>
+                            <div class="equipe-membro-info">
+                                <strong>Emerson</strong>
+                                <span>Desenvolvimento Web</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="orientador-box">
+                        <div class="orientador-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div>
+                            <strong>Orientador(a)</strong>
+                            <span>Prof. Nome do Orientador(a)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="stats-panel" class="stats-panel" role="complementary" aria-label="Estatísticas das espécies" hidden>
+        <div class="stats-inner">
+            <button class="stats-close" id="stats-close" aria-label="Fechar estatísticas">&times;</button>
+            <h3><i class="fas fa-chart-bar"></i> Estatísticas da Expedição</h3>
+            <div class="stats-grid" id="stats-grid"></div>
+        </div>
+    </div>
+
+    <div id="modal-detalhes" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+            <button id="modal-close" class="modal-close" aria-label="Fechar modal">×</button>
+            <div class="modal-content">
+                <div class="modal-imagem">
+                    <div class="modal-gallery">
+                        <span id="modal-tag" class="modal-tag-categoria">Categoria</span>
+                        <button id="modal-prev" class="gallery-nav" type="button" aria-label="Imagem anterior">‹</button>
+                        <img id="modal-img" class="modal-foto" src="" alt="Imagem da espécie">
+                        <button id="modal-next" class="gallery-nav" type="button" aria-label="Próxima imagem">›</button>
+                        <button id="modal-fullscreen" class="fullscreen-btn" type="button" aria-label="Alternar tela cheia">⤢</button>
+                    </div>
+                    <div id="modal-thumbnails" class="modal-thumbnails" aria-label="Miniaturas da galeria"></div>
+                </div>
+                <div class="modal-info">
+                    <div class="modal-header">
+                        <span class="modal-cientifico" id="modal-cientifico"></span>
+                        <h2 id="modal-nome">Nome da espécie</h2>
+                    </div>
+                    <div id="modal-meta" class="modal-meta-dados"></div>
+                    <div class="modal-secao">
+                        <h3>Descrição</h3>
+                        <p id="modal-descricao"></p>
+                    </div>
+                    <div class="modal-secao curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p id="modal-curiosidade"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="back-to-top" class="back-to-top" hidden aria-label="Voltar ao topo">↑</button>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <i class="fas fa-leaf"></i>
+                <span>Fauna &amp; Flora SESI CE399</span>
+            </div>
+            <p class="footer-desc">Projeto de conclusão de curso — documentação da biodiversidade do campus SESI Itapeva, SP.</p>
+            <p class="footer-credits">Desenvolvido por <strong>José, Gabriel Lourenço, Matheus Ferraz e Emerson</strong> · Orientação: <strong>Prof. Nome do Orientador</strong></p>
+            <p class="footer-copy">&copy; 2026 Expedição Fauna SESI CE399. Itapeva – SP.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

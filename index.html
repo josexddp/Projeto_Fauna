@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Diário de campo: registros de fauna e flora do SESI Itapeva - fotos, descrição e curiosidades.">
+    <title>Projeto escolar: Fauna e Flora | SESI CE399 Itapeva</title>
+    <link rel="icon" type="image/png" href="./IMG/LogoAba.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usKu8zIvxUsvzId3LmKtUeVcY8y/k3jbeY+mub7xl+A+klzczKP13Ckoroj2vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./Style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Expedição Fauna SESI",
+        "url": "http://example.com/",
+        "description": "Diário de campo com registros de fauna e flora do SESI Itapeva"
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#especies">Ir para conteúdo</a>
+
+    <!-- PAINEL DE ESTATÍSTICAS -->
+    <div id="stats-panel" class="stats-panel" role="complementary" aria-label="Estatísticas das espécies" hidden>
+        <div class="stats-inner">
+            <button class="stats-close" id="stats-close" aria-label="Fechar estatísticas">&times;</button>
+            <h3><i class="fas fa-chart-bar"></i> Estatísticas da Expedição</h3>
+            <div class="stats-grid" id="stats-grid"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="inicio" class="fauna-header" role="banner">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="./IMG/LogoHeader.png" alt="Logo Fauna Flora SESI" class="logo-img" loading="eager" decoding="async" width="50" height="50">
+                </div>
+                <div class="brand-text">
+                    <h1 role="heading" aria-level="1"><i class="fas fa-leaf" aria-hidden="true"></i> FAUNA &amp; FLORA</h1>
+                    <p class="subtitle">Projeto Escolar • Biodiversidade • SESI CE399</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="header-search" role="search">
+                    <input id="search-input" type="search" placeholder=" Pesquisar espécie..." aria-label="Pesquisar espécies por nome" aria-autocomplete="list" aria-controls="search-suggestions">
+                    <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Sugestões de pesquisa"></div>
+                </div>
+                <nav class="main-nav" aria-label="Navegação principal">
+                    <ul role="menubar">
+                        <li role="none"><a href="Index.html#inicio" class="header-btn header-link" role="menuitem"><i class="fas fa-home" aria-hidden="true"></i><span class="btn-label">Início</span></a></li>
+                        <li role="none"><a href="sobre.html" class="header-btn header-link" role="menuitem"><i class="fas fa-info-circle" aria-hidden="true"></i><span class="btn-label">Sobre</span></a></li>
+                        <li role="none"><a href="Index.html#especies" class="header-btn header-link" role="menuitem"><i class="fas fa-leaf" aria-hidden="true"></i><span class="btn-label">Espécies</span></a></li>
+                        <div class="nav-divider"></div>
+                        <li role="none"><button id="toggle-theme" class="header-btn" role="menuitem" title="Alternar tema (Alt+T)" aria-label="Alternar tema" aria-pressed="false">Tema<i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button></li>
+                        <li role="none"><button id="toggle-stats" class="header-btn" role="menuitem" title="Estatísticas" aria-label="Mostrar estatísticas" aria-expanded="false"><i class="fas fa-chart-bar" aria-hidden="true"></i><span class="btn-label">Estatísticas</span></button></li>
+                    </ul>
+                </nav>
+                <!-- HAMBÚRGUER MOBILE -->
+                <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENU MOBILE EXPANDIDO -->
+        <div id="mobile-menu" class="mobile-menu" hidden>
+            <div class="mobile-search" role="search">
+                <input id="search-input-mobile" type="search" placeholder=" Pesquisar espécie...">
+            </div>
+            <nav class="mobile-nav">
+                <a class="mobile-nav-btn" href="Index.html#inicio"><i class="fas fa-home"></i> Início</a>
+                <a class="mobile-nav-btn" href="sobre.html"><i class="fas fa-info-circle"></i> Sobre o Projeto</a>
+                <a class="mobile-nav-btn" href="Index.html#especies"><i class="fas fa-list"></i> Espécies</a>
+                <button class="mobile-nav-btn" id="toggle-theme-mobile"><i class="fas fa-moon"></i>Tema</button>
+                <button class="mobile-nav-btn" id="toggle-stats-mobile"><i class="fas fa-chart-bar"></i> Estatísticas</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner container">
+            <div class="hero-text">
+                <span class="hero-badge">🌿 TCC 2026</span>
+                <h2 class="hero-title">Expedição Fauna &amp; Flora</h2>
+                <p class="lead">Registros fotográficos e dados científicos das espécies que vivem no campus do SESI Itapeva.</p>
+                <div class="hero-btns">
+                    <a class="btn-primary" href="#especies"><i class="fas fa-binoculars"></i> Explorar Espécies</a>
+                    <a class="btn-secondary" href="sobre.html"><i class="fas fa-info-circle"></i> Sobre o Projeto</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="./IMG/Borboleta-pavão-branco.JPG" alt="Borboleta-pavão-branco">
+                <div class="hero-visual-badge">
+                    <i class="fas fa-camera"></i>
+                    <span id="hero-total">16 espécies registradas</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O PROJETO está disponível em uma página separada -->
+
+    <!-- ESPÉCIES -->
+    <main class="container" id="especies">
+        <section class="intro-journal">
+            <h2>Diário de Campo</h2>
+            <p>Uma investigação visual e científica das espécies que compartilham o espaço com a comunidade escolar do SESI Itapeva. Cada registro revela o ecossistema oculto entre nossos blocos, gramados e arredores.</p>
+        </section>
+
+        <div class="filter-panel">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">Todas as Espécies</button>
+                <button class="filter-btn" data-filter="ave">Aves</button>
+                <button class="filter-btn" data-filter="inseto">Insetos</button>
+                <button class="filter-btn" data-filter="anfigio">Anfíbios</button>
+                <button class="filter-btn" data-filter="aracnideo">Aracnídeos</button>
+                <button class="filter-btn" data-filter="arvore-frutfera">Árvores Frutíferas</button>
+                <button class="filter-btn" data-filter="planta-ornamental">Plantas Ornamentais</button>
+                <button class="filter-btn" data-filter="fungi">Fungi</button>
+            </div>
+            <p class="species-counter" id="species-counter" aria-live="polite"></p>
+        </div>
+
+        <section class="grid-expedicao" id="grid-expedicao">
+
+            <article class="card-expedicao" data-category="ave" data-images="./IMG/maria-preta-de-penacho-01.JPG|./IMG/Maria-preta-de-penacho-02.jpg">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Maria-preta-de-penacho-02.jpg" alt="Maria-preta-de-penacho no SESI" class="foto-fauna">
+                    <div class="tag-categoria">AVE</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Knipolegus lophotes</span>
+                    <h3>Maria-preta-de-penacho</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área atrás da escola.</p></div>
+                    <p class="descricao">Essa ave adora locais altos e bem visíveis. É extremamente comum vê-la empoleirada no topo de cercas, fios elétricos, galhos secos ou arbustos isolados. Ela usa esses pontos estratégicos como verdadeiras torres de observação para caçar e vigiar o território.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Parece uma ave inteiramente preta e discreta. Porém, ao abrir as asas, ela revela uma enorme faixa branca escondida nas penas — um "pisca-alerta" na natureza.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="ave">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Bem-te-vi-02.JPG" alt="Bem-te-vi no SESI" class="foto-fauna">
+                    <div class="tag-categoria">AVE</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Pitangus sulphuratus</span>
+                    <h3>Bem-te-vi</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área atrás da escola.</p></div>
+                    <p class="descricao">O bem-te-vi é uma ave extremamente adaptável, famosa por não se intimidar nem com humanos, nem com predadores maiores. Com uma dieta onívora, ele come desde frutas e insetos. É um animal territorialista, vigia seus domínios do alto de galhos e postes.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>O bem-te-vi é capaz de enfrentar e enxotar aves de rapina muito maiores, como gaviões e urubus.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="anfigio" data-images="./IMG/Perereca_rosto.JPG|./IMG/Perereca_corpinho.JPG|./IMG/Perereca_costas.JPG">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Perereca_costas.JPG" alt="Perereca-comum no SESI" class="foto-fauna">
+                    <div class="tag-categoria">ANFÍBIO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Scinax fuscovarius</span>
+                    <h3>Perereca-comum</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área úmida perto da caixa d'água.</p></div>
+                    <p class="descricao">Muito comum em quintais e áreas urbanas, essa pequena perereca possui uma coloração parda com manchas escuras que garante uma camuflagem perfeita em cascas de árvores, folhas secas e solos úmidos.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Graças a discos adesivos especiais nas pontas dos dedos (ventosas), elas são escaladoras fantásticas, capazes de grudar em vidros de janelas e azulejos.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="inseto">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Serra-Pau.JPG" alt="Serra-Pau no SESI" class="foto-fauna">
+                    <div class="tag-categoria">INSETO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Retrachydes thoracicus</span>
+                    <h3>Besouro-Serra-Pau</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Facilmente reconhecido pelas antenas extremamente longas, que muitas vezes superam o comprimento do próprio corpo. Desempenham papel importante na decomposição de matéria orgânica vegetal.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>O nome "serra-pau" vem do hábito das larvas de roer e cavar galerias profundas dentro de troncos. Alguns adultos conseguem emitir um som estridente friccionando partes do próprio tórax.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="inseto">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Borboleta-pavão-branco.JPG" alt="Borboleta Pavão-Branco no SESI" class="foto-fauna">
+                    <div class="tag-categoria">INSETO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Anartia jatrophae</span>
+                    <h3>Borboleta Pavão-Branco</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Uma espécie nativa e muito abundante nas Américas, frequentemente vista voando baixo em áreas abertas, pastagens e jardins ensolarados. Suas asas possuem um tom creme-esbranquiçado com finas marcas cinzas.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Os pontos pretos circulares nas asas (ocelos) imitam olhos de animais maiores para confundir predadores, fazendo-os atacar a ponta das asas em vez do corpo vital.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="inseto">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Borboleta-carteiro.JPG" alt="Borboleta-Carteiro no SESI" class="foto-fauna">
+                    <div class="tag-categoria">INSETO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Heliconius erato</span>
+                    <h3>Borboleta-Carteiro</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Esta bela borboleta de asas pretas com faixas vermelhas e amarelas adora visitar flores de Cambará (Lantana). Suas cores vibrantes funcionam como um aviso de que ela é tóxica para predadores (coloração aposemática).</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Ganhou o apelido de "carteiro" porque faz exatamente o mesmo trajeto de voo todos os dias, visitando as mesmas flores nos mesmos horários — como se entregasse correspondências.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="inseto">
+                <div class="foto-wrapper">
+                    <img src="./IMG/louva-a-deus.jpg" alt="Louva a Deus no SESI" class="foto-fauna">
+                    <div class="tag-categoria">INSETO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Mantodea</span>
+                    <h3>Louva a Deus</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">O louva-a-deus é o único invertebrado capaz de enxergar em estereopsia (visão 3D), calculando a distância exata de suas presas com precisão milimétrica. Sua cabeça gira até 180°.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Pode se camuflar perfeitamente entre as folhas, usando seu aspecto semelhante a um galho seco para se esconder de predadores e emboscar presas.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="aracnideo">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Aranha_Saltadora.JPG" alt="Aranha-Saltadora no SESI" class="foto-fauna">
+                    <div class="tag-categoria">ARACNÍDEO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Menemerus bivittatus</span>
+                    <h3>Aranha-Saltadora</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Caçadoras ativas e diurnas. Ao contrário da maioria das aranhas, não tecem teias para capturar presas — andam pelas paredes e folhagens procurando por pequenos insetos.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Possuem visão 3D com oito olhos (os dois frontais são gigantescos). Antes de saltar sobre a presa, prendem um "fio de segurança" na superfície.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="inseto">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Percevejo_Stictochilus_tripunctatus.jpg" alt="Percevejo marrom no SESI" class="foto-fauna">
+                    <div class="tag-categoria">INSETO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Stictochilus</span>
+                    <h3>Percevejo marrom</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área atrás da escola.</p></div>
+                    <p class="descricao">A textura rugosa de seu corpo e os tons de cinza e marrom imitam perfeitamente a superfície das árvores, tornando-o praticamente invisível para predadores como pássaros e lagartos.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Por viverem em troncos expostos a ventos, possuem uma carapaça incrivelmente rígida que funciona como uma verdadeira armadura contra o ressecamento.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="inseto">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Formiga-saúva.JPG" alt="Formiga-Saúva no SESI" class="foto-fauna">
+                    <div class="tag-categoria">INSETO</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Atta spp.</span>
+                    <h3>Formiga-Saúva</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">As saúvas são formigas cortadeiras altamente organizadas. Cortam pedaços de folhas não para comer diretamente, mas para usar como substrato para cultivar um fungo específico — o único alimento da colônia.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>São verdadeiras agricultoras! A rainha de um formigueiro de saúvas pode viver por mais de 20 anos.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="arvore-frutfera">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Pitanga.JPG" alt="Pitangueira no SESI" class="foto-fauna">
+                    <div class="tag-categoria">FRUTÍFERA</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Eugenia uniflora</span>
+                    <h3>Pitangueira</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Famosa pelos frutos que atraem pássaros, a pitangueira é resiliente e versátil. É uma espécie pioneira na Mata Atlântica: cresce em áreas desmatadas, ajudando a recuperar o solo e preparando o terreno para outras espécies nativas.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>O perfume das folhas é uma arma natural. Quando amassadas, liberam um óleo essencial que funciona como poderoso repelente natural contra insetos.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="arvore-frutfera">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Mangueira.JPG" alt="Mangueira no SESI" class="foto-fauna">
+                    <div class="tag-categoria">ÁRVORE FRUTÍFERA</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Mangifera indica</span>
+                    <h3>Mangueira</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Árvore frutífera com grande valor nutritivo e presença marcante no campus. Seus frutos são colhidos durante a estação e servem como alimento natural para diversas espécies de animais.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>A mangueira pode viver mais de 100 anos. Uma única árvore adulta pode produzir até 200 frutos por estação.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="fungi" data-images="./IMG/falso-ametista.jpg|./IMG/falso-ametista02.jpg">
+                <div class="foto-wrapper">
+                    <img src="./IMG/falso-ametista.jpg" alt="Falso-ametista no SESI" class="foto-fauna">
+                    <div class="tag-categoria">FUNGI</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Laccaria</span>
+                    <h3>Cogumelo Falso-ametista</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Estes cogumelos desempenham papel vital no ecossistema através de uma parceria chamada micorriza: conectam-se às raízes das plantas, ajudando-as a absorver água e nutrientes em troca dos açúcares produzidos pela fotossíntese.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Quando úmido e fresco, exibe um tom roxo-violeta vibrante. Ao secar, essa cor desaparece quase completamente — um verdadeiro poder de transformação.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="planta-ornamental">
+                <div class="foto-wrapper">
+                    <img src="./IMG/JIboia.JPG" alt="Jiboia - planta ornamental no SESI" class="foto-fauna">
+                    <div class="tag-categoria">PLANTA ORNAMENTAL</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Epipremnum aureum</span>
+                    <h3>Jiboia</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Pátio da escola.</p></div>
+                    <p class="descricao">Planta ornamental muito popular por sua folhagem pendente e facilidade de cultivo. No campus, cresce bem em locais de sombra parcial e ajuda a purificar o ar do ambiente.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Estudos da NASA comprovaram que a jiboia é uma excelente purificadora de ar, capaz de filtrar toxinas como formaldeído e xileno do ambiente.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="planta-ornamental">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Palmeira-areca.JPG" alt="Palmeira-areca no SESI" class="foto-fauna">
+                    <div class="tag-categoria">PLANTA ORNAMENTAL</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Dypsis lutescens</span>
+                    <h3>Palmeira-areca</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Jardim central da escola.</p></div>
+                    <p class="descricao">Originária de Madagascar, a palmeira-areca é uma das plantas ornamentais mais cultivadas do mundo: cresce tanto sob sol pleno quanto na sombra de ambientes internos.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Amplamente utilizada em espaços públicos e residenciais para fins de purificação natural do ar em ambientes fechados.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-expedicao" data-category="planta-ornamental">
+                <div class="foto-wrapper">
+                    <img src="./IMG/Anturio-.JPG" alt="Antúrio no SESI" class="foto-fauna">
+                    <div class="tag-categoria">PLANTA ORNAMENTAL</div>
+                </div>
+                <div class="info-fauna">
+                    <span class="nome-cientifico">Anthurium</span>
+                    <h3>Antúrio</h3>
+                    <div class="meta-dados"><p><strong>Localizado em:</strong> Área de cultivo orgânico.</p></div>
+                    <p class="descricao">Sua parte colorida (frequentemente confundida com uma flor) é, na verdade, uma bráctea protetora chamada espata, que envolve a espiga central (espádice), onde ficam as flores reais.</p>
+                    <div class="curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p>Estudos da NASA comprovaram que o antúrio remove substâncias tóxicas do ambiente, como amônia, xileno e formaldeído.</p>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- MENSAGEM SEM RESULTADO -->
+        <div id="no-results" class="no-results" hidden>
+            <i class="fas fa-search"></i>
+            <p>Nenhuma espécie encontrada para "<span id="no-results-term"></span>"</p>
+            <button class="btn-primary" id="clear-search">Limpar busca</button>
+        </div>
+
+    </main>
+
+    <!-- MODAL DE DETALHES -->
+    <div id="modal-detalhes" class="modal-backdrop" aria-hidden="true">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+            <button id="modal-close" class="modal-close" aria-label="Fechar modal">×</button>
+            <div class="modal-content">
+                <div class="modal-imagem">
+                    <div class="modal-gallery">
+                        <span id="modal-tag" class="modal-tag-categoria">Categoria</span>
+                        <button id="modal-prev" class="gallery-nav" type="button" aria-label="Imagem anterior">‹</button>
+                        <img id="modal-img" class="modal-foto" src="" alt="Imagem da espécie">
+                        <button id="modal-next" class="gallery-nav" type="button" aria-label="Próxima imagem">›</button>
+                        <button id="modal-fullscreen" class="fullscreen-btn" type="button" aria-label="Alternar tela cheia">⤢</button>
+                    </div>
+                    <div id="modal-thumbnails" class="modal-thumbnails" aria-label="Miniaturas da galeria"></div>
+                </div>
+                <div class="modal-info">
+                    <div class="modal-header">
+                        <span class="modal-cientifico" id="modal-cientifico"></span>
+                        <h2 id="modal-nome">Nome da espécie</h2>
+                    </div>
+                    <div id="modal-meta" class="modal-meta-dados"></div>
+                    <div class="modal-secao">
+                        <h3>Descrição</h3>
+                        <p id="modal-descricao"></p>
+                    </div>
+                    <div class="modal-secao curiosidade-box">
+                        <h5>CURIOSIDADE</h5>
+                        <p id="modal-curiosidade"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="back-to-top" class="back-to-top" hidden aria-label="Voltar ao topo">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <i class="fas fa-leaf"></i>
+                <span>Fauna &amp; Flora SESI CE399</span>
+            </div>
+            <p class="footer-desc">Projeto de conclusão de curso — documentação da biodiversidade do campus SESI Itapeva, SP.</p>
+            <p class="footer-disclaimer"><strong>Este site é um trabalho estritamente escolar e acadêmico, desenvolvido por alunos da instituição. Não representa o canal de comunicação oficial do SESI CE399.</strong></p>
+            <p class="footer-credits">
+                <!-- Edite com os nomes reais -->
+                Desenvolvido por: <strong>José, Gabriel Lourenço, Matheus Ferraz e Emerson</strong> · Orientação: <strong>Prof. Nome do Orientador</strong>
+            </p>
+            <p class="footer-copy">&copy; 2026 Expedição Fauna SESI CE399. Itapeva – SP.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
